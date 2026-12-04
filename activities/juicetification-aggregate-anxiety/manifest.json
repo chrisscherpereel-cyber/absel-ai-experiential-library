@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0",
+  "title": "Juicetification: Aggregate Anxiety",
+  "slug": "juicetification-aggregate-anxiety",
+  "stage": "ready-to-use",
+  "summary": "Students act as operations planner for Juicetification Inc., a juice bottler with a summer peak, and build aggregate production plans in their own Excel workbook. They design the columns as well as the formulas for a chase plan, a level plan and a hybrid plan, then compare the plans' yearly costs and write a justified recommendation. Work is submitted in pieces: the companion app checks each upload, gives more guidance with every attempt but never the answer, and issues a receipt PDF per piece, so pieces can have separate due dates. Each student ID produces its own demand forecast, so answers can't be copied. Instructors can set costs, capacities and policies, or choose a scenario preset.",
+  "authors": [
+    {
+      "name": "Christopher M. Scherpereel",
+      "affiliation": "Northern Arizona University",
+      "corresponding": true
+    }
+  ],
+  "exercise_types": [
+    "simulation",
+    "structured-exercise"
+  ],
+  "disciplines": [
+    "operations-management",
+    "supply-chain-management"
+  ],
+  "courses": [
+    "Operations Management",
+    "Production Planning",
+    "Supply Chain Management"
+  ],
+  "topics": [
+    "aggregate planning",
+    "sales and operations planning",
+    "chase strategy",
+    "level strategy",
+    "hybrid strategy",
+    "workforce planning",
+    "overtime",
+    "subcontracting",
+    "inventory holding cost",
+    "backorders",
+    "excel modeling",
+    "capacity planning"
+  ],
+  "learning_objectives": [
+    "Build chase, level and hybrid aggregate production plans in a spreadsheet",
+    "Design the columns a production plan needs and write the formulas behind them",
+    "Calculate the hiring, layoff, labor, overtime, subcontracting, holding and backorder costs of each plan",
+    "Design a hybrid plan that meets service and capacity limits",
+    "Compare plans and justify a recommendation in writing"
+  ],
+  "skills": [
+    "quantitative-reasoning",
+    "data-literacy",
+    "decision-making",
+    "written-communication"
+  ],
+  "levels": [
+    "undergraduate-introductory",
+    "undergraduate-advanced"
+  ],
+  "delivery_modes": [
+    "online-asynchronous",
+    "in-person",
+    "hybrid"
+  ],
+  "duration": {
+    "in_class_minutes": {
+      "min": 0,
+      "max": 75
+    },
+    "sessions": 1,
+    "out_of_class_hours": 4
+  },
+  "class_size": {
+    "min": 1,
+    "max": null
+  },
+  "group_size": {
+    "min": 1,
+    "max": 1
+  },
+  "technology": [
+    "student-devices",
+    "internet",
+    "spreadsheet-software"
+  ],
+  "technology_notes": "A Streamlit web app hosted by the author; students open it in any current browser with no account. Instructors can vary parameters per class through the Juicetification Director (?cfg= or ?game= links); with no settings it runs on its defaults. Students also need Excel or another spreadsheet that saves .xlsx files.",
+  "cost_to_students": "free",
+  "ai_involvement": {
+    "topic_is_ai": false,
+    "students_use_ai": "none",
+    "notes": "A rule-based simulation; no generative AI is involved."
+  },
+  "materials": [
+    {
+      "url": "https://juicetification-aggregate-anxiety-v3.streamlit.app",
+      "title": "Simulation (live web app)",
+      "role": "simulation",
+      "audience": "student-facing",
+      "notes": "Hosted by the author on Streamlit Community Cloud."
+    },
+    {
+      "url": "https://github.com/chrisscherpereel-cyber/Juicetification-Aggregate-Anxiety-V3",
+      "title": "Source code and instructor documentation (GitHub)",
+      "role": "code-repository",
+      "audience": "instructor-only",
+      "notes": "README covers configuration, the Juicetification Director and self-hosting."
+    }
+  ],
+  "license": "absel-member-use",
+  "version": "3.0",
+  "assumptions": [
+    {
+      "field": "license",
+      "basis": "The code is MIT-licensed on GitHub; absel-member-use chosen for the SELAR listing to match the other seeded activity."
+    },
+    {
+      "field": "levels",
+      "basis": "Aggregate planning is core undergraduate operations content; not stated in the materials."
+    },
+    {
+      "field": "duration",
+      "basis": "A multi-piece Excel assignment, so mostly out of class; about 4 hours of student time estimated."
+    }
+  ],
+  "generated_with": "Claude Opus 5.5"
+}

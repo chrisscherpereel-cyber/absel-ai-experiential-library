@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0",
+  "title": "Juicetification: Forecast Frenzy",
+  "slug": "juicetification-forecast-frenzy",
+  "stage": "ready-to-use",
+  "summary": "A guided forecasting lab in which students manage Juicetification, the campus juice bar in the student union. Over about 75 minutes they compute every core demand-forecasting method by hand: naive, moving average, exponential smoothing, linear trend with R-squared, seasonal indices, seasonality with trend, and driver-based regression. They write the matching Excel formula for each, measure accuracy with MAD and MAPE, and pick the best model. They then use their forecast to staff and stock the bar for a day of business and feel the dollar cost of forecast error. Every student gets a unique scenario that is still auto-checked, and the lab ends with a debrief and a submittable PDF report.",
+  "authors": [
+    {
+      "name": "Christopher M. Scherpereel",
+      "affiliation": "Northern Arizona University",
+      "corresponding": true
+    }
+  ],
+  "exercise_types": [
+    "simulation",
+    "structured-exercise"
+  ],
+  "disciplines": [
+    "operations-management",
+    "business-analytics"
+  ],
+  "courses": [
+    "Operations Management",
+    "Business Forecasting",
+    "Business Analytics"
+  ],
+  "topics": [
+    "demand forecasting",
+    "moving average",
+    "exponential smoothing",
+    "linear trend",
+    "seasonal indices",
+    "regression",
+    "mad",
+    "mape",
+    "forecast accuracy",
+    "excel formulas",
+    "service operations",
+    "staffing"
+  ],
+  "learning_objectives": [
+    "Explain what forecasting is and why service-sector demand is perishable",
+    "Compute naive, moving-average and exponential-smoothing forecasts",
+    "Fit and project a linear trend and use R-squared to judge whether a trend exists",
+    "Build seasonal indices and combine seasonality with trend",
+    "Forecast from drivers with a regression equation",
+    "Measure accuracy with MAD and MAPE and defend the choice of model",
+    "Write the Excel formula for each method using proper cell references",
+    "Turn a forecast into an operating plan and assess the cost of forecast error"
+  ],
+  "skills": [
+    "quantitative-reasoning",
+    "data-literacy",
+    "decision-making",
+    "technology-agility"
+  ],
+  "levels": [
+    "undergraduate-introductory"
+  ],
+  "delivery_modes": [
+    "in-person",
+    "online-asynchronous",
+    "hybrid"
+  ],
+  "duration": {
+    "in_class_minutes": {
+      "min": 60,
+      "max": 90
+    },
+    "sessions": 1
+  },
+  "class_size": {
+    "min": 1,
+    "max": null
+  },
+  "group_size": {
+    "min": 1,
+    "max": 1
+  },
+  "technology": [
+    "student-devices",
+    "internet"
+  ],
+  "technology_notes": "A Streamlit web app hosted by the author; students open it in any current browser with no account. Instructors can vary parameters per class through the Juicetification Director (?cfg= or ?game= links); with no settings it runs on its defaults.",
+  "cost_to_students": "free",
+  "ai_involvement": {
+    "topic_is_ai": false,
+    "students_use_ai": "none",
+    "notes": "A rule-based simulation; no generative AI is involved."
+  },
+  "materials": [
+    {
+      "file": "Juicetification_Forecast_Frenzy_Quickstart.pdf",
+      "title": "Student quick-start",
+      "role": "student-instructions",
+      "audience": "student-facing",
+      "notes": "One-page guide for students."
+    },
+    {
+      "url": "https://juicetification-forecasting.streamlit.app",
+      "title": "Simulation (live web app)",
+      "role": "simulation",
+      "audience": "student-facing",
+      "notes": "Hosted by the author on Streamlit Community Cloud."
+    },
+    {
+      "url": "https://github.com/chrisscherpereel-cyber/Juicetification-Forecast-Frenzy-V3",
+      "title": "Source code and instructor documentation (GitHub)",
+      "role": "code-repository",
+      "audience": "instructor-only",
+      "notes": "README covers configuration, the Juicetification Director and self-hosting."
+    }
+  ],
+  "license": "absel-member-use",
+  "version": "3.0",
+  "assumptions": [
+    {
+      "field": "license",
+      "basis": "The code is MIT-licensed on GitHub; absel-member-use chosen for the SELAR listing to match the other seeded activity."
+    },
+    {
+      "field": "materials (live app)",
+      "basis": "Address taken from the Juicetification Director's catalog entry for app key fcst, which this repo uses."
+    }
+  ],
+  "generated_with": "Claude Opus 5.5"
+}
