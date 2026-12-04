@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0",
+  "title": "Juicetification: Capacity Crush",
+  "slug": "juicetification-capacity-crush",
+  "stage": "ready-to-use",
+  "summary": "Goldratt's classic dice game reimagined as a juice-bottling line for teaching the Theory of Constraints. Students predict what a line will do, run it, see the result and then redesign it to hit a goal, across ten guided labs and two capstones: the five focusing steps, Little's Law, push versus pull, variability, quality and yield, throughput accounting, EOQ and safety stock. A sandbox exposes every control, from dice per station and WIP caps to supplier reliability, scrap and the line's economics, and replications show the spread of outcomes rather than one run. The labs split into two parts that can be assigned separately; students download a PDF report of each part for the LMS.",
+  "authors": [
+    {
+      "name": "Christopher M. Scherpereel",
+      "affiliation": "Northern Arizona University",
+      "corresponding": true
+    }
+  ],
+  "exercise_types": [
+    "simulation",
+    "game"
+  ],
+  "disciplines": [
+    "operations-management",
+    "supply-chain-management"
+  ],
+  "courses": [
+    "Operations Management",
+    "Supply Chain Management",
+    "Production and Operations"
+  ],
+  "topics": [
+    "theory of constraints",
+    "bottleneck",
+    "dice game",
+    "little's law",
+    "push vs pull",
+    "wip limits",
+    "variability",
+    "yield and scrap",
+    "throughput accounting",
+    "eoq",
+    "safety stock",
+    "five focusing steps"
+  ],
+  "learning_objectives": [
+    "Identify the constraint of a production line and apply the five focusing steps",
+    "Use Little's Law to relate throughput, work-in-process and lead time",
+    "Explain how variability and dependent events reduce a balanced line's output",
+    "Compare push and pull release and the effect of capping work-in-process",
+    "Explain how scrap and yield can make a fast station the real constraint",
+    "Evaluate line decisions with throughput accounting, EOQ and safety stock"
+  ],
+  "skills": [
+    "quantitative-reasoning",
+    "decision-making",
+    "critical-thinking",
+    "reflective-thinking"
+  ],
+  "levels": [
+    "undergraduate-introductory",
+    "undergraduate-advanced",
+    "graduate"
+  ],
+  "delivery_modes": [
+    "in-person",
+    "online-asynchronous",
+    "hybrid"
+  ],
+  "duration": {
+    "in_class_minutes": {
+      "min": 75,
+      "max": 150
+    },
+    "sessions": 2
+  },
+  "class_size": {
+    "min": 1,
+    "max": null
+  },
+  "group_size": {
+    "min": 1,
+    "max": 1
+  },
+  "technology": [
+    "student-devices",
+    "internet"
+  ],
+  "technology_notes": "A Streamlit web app hosted by the author; students open it in any current browser with no account. Instructors can vary parameters per class through the Juicetification Director (?cfg= or ?game= links); with no settings it runs on its defaults.",
+  "cost_to_students": "free",
+  "ai_involvement": {
+    "topic_is_ai": false,
+    "students_use_ai": "none",
+    "notes": "A rule-based simulation; no generative AI is involved."
+  },
+  "materials": [
+    {
+      "file": "instructions.pdf",
+      "title": "Student quick-start",
+      "role": "student-instructions",
+      "audience": "student-facing",
+      "notes": "One-page guide for students."
+    },
+    {
+      "url": "https://juicetification-capacity-crush-v3.streamlit.app",
+      "title": "Simulation (live web app)",
+      "role": "simulation",
+      "audience": "student-facing",
+      "notes": "Hosted by the author on Streamlit Community Cloud."
+    },
+    {
+      "url": "https://github.com/chrisscherpereel-cyber/Juicetification-Capacity-Crush-V3",
+      "title": "Source code and instructor documentation (GitHub)",
+      "role": "code-repository",
+      "audience": "instructor-only",
+      "notes": "README covers configuration, the Juicetification Director and self-hosting."
+    }
+  ],
+  "license": "absel-member-use",
+  "version": "3.0",
+  "assumptions": [
+    {
+      "field": "license",
+      "basis": "The code is MIT-licensed on GitHub; absel-member-use chosen for the SELAR listing to match the other seeded activity."
+    },
+    {
+      "field": "levels",
+      "basis": "Core operations content that also suits MBA operations courses; not stated in the materials."
+    },
+    {
+      "field": "duration",
+      "basis": "Twelve labs split into two separately submitted parts; about one class period per part assumed."
+    }
+  ],
+  "generated_with": "Claude Opus 5.5"
+}

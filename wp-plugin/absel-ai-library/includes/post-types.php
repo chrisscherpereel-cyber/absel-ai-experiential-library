@@ -145,11 +145,27 @@ function absel_ail_activity_panel( $post_id ) {
 		return $html;
 	}
 
+	// Materials hosted elsewhere (a simulation on its own server, a GitHub repository),
+	// listed in the manifest as links rather than files.
+	$links  = array();
+	$hosted = '';
+	$view   = absel_ail_manifest_view( json_decode( (string) get_post_meta( $post_id, '_absel_ail_manifest', true ) ) );
+	foreach ( $view ? $view->materials : array() as $item ) {
+		if ( empty( $item->url ) || ! wp_http_validate_url( $item->url ) ) {
+			continue;
+		}
+		if ( ! $hosted && isset( $item->role ) && 'simulation' === $item->role ) {
+			$hosted = $item->url;
+			continue;
+		}
+		$links[] = sprintf( '<li><a href="%s" target="_blank" rel="noopener noreferrer">%s</a></li>', esc_url( $item->url ), esc_html( $item->title ) );
+	}
+
 	$dir = $folder ? trailingslashit( ABSEL_AIL_CONTENT_DIR ) . $folder : '';
 	if ( ! $dir || ! is_dir( $dir ) ) {
-		return $html . '</div>';
+		$dir = '';
 	}
-	if ( is_file( $dir . '/index.html' ) ) {
+	if ( $dir && is_file( $dir . '/index.html' ) ) {
 		$html .= sprintf(
 			'<p><a class="selar-button" href="%s" target="_blank" rel="noopener">%s</a></p>',
 			esc_url( absel_ail_file_url( $folder . '/index.html' ) ),
@@ -166,15 +182,30 @@ function absel_ail_activity_panel( $post_id ) {
 				ABSEL_AIL_CLASS_DAYS
 			) )
 		);
+	} elseif ( $hosted ) {
+		$html .= sprintf(
+			'<p><a class="selar-button" href="%s" target="_blank" rel="noopener noreferrer">%s</a></p>',
+			esc_url( $hosted ),
+			esc_html__( 'Launch simulation', 'absel-ai-library' )
+		);
+		$html .= sprintf(
+			'<p><label><strong>%1$s</strong><br><input type="text" readonly value="%2$s" onclick="this.select()"></label><br><small>%3$s</small></p>',
+			esc_html__( 'Link for your students', 'absel-ai-library' ),
+			esc_attr( $hosted ),
+			esc_html__( 'This simulation is hosted by its author, outside absel.org. Post the link in your LMS; it does not expire.', 'absel-ai-library' )
+		);
 	}
 	$downloads = array();
-	foreach ( (array) scandir( $dir ) as $name ) {
+	foreach ( $dir ? (array) scandir( $dir ) : array() as $name ) {
 		if ( preg_match( '/^[^._].*\.(pdf|docx|pptx|xlsx|csv|zip)$/i', $name ) && is_file( $dir . '/' . $name ) ) {
 			$downloads[] = sprintf( '<li><a href="%s">%s</a></li>', esc_url( absel_ail_file_url( $folder . '/' . $name ) ), esc_html( $name ) );
 		}
 	}
 	if ( $downloads ) {
 		$html .= '<p><strong>' . esc_html__( 'Materials', 'absel-ai-library' ) . '</strong></p><ul>' . implode( '', $downloads ) . '</ul>';
+	}
+	if ( $links ) {
+		$html .= '<p><strong>' . esc_html__( 'Links', 'absel-ai-library' ) . '</strong></p><ul>' . implode( '', $links ) . '</ul>';
 	}
 	return $html . '</div>';
 }

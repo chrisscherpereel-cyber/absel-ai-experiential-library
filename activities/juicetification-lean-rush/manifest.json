@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0",
+  "title": "Juicetification: The Lean Rush",
+  "slug": "juicetification-lean-rush",
+  "stage": "ready-to-use",
+  "summary": "Students inherit a chaotic juice bar, run it through a 15-minute morning rush, and redesign it round after round in a lean-operations simulation. Each round is one turn of the PDCA cycle: check the Lean Score, profit and a seven-wastes dashboard, answer a coaching-kata question, plan seven counter-measures (one per waste, five of them the 5 S's), commit a prediction and run the next rush. The engine rewards genuine lean improvements while the classic traps, batching, made-ahead inventory and gold-plated equipment, visibly backfire, so students discover the wastes rather than being told them. Every student gets a different shop, and a required debrief closes the session.",
+  "authors": [
+    {
+      "name": "Christopher M. Scherpereel",
+      "affiliation": "Northern Arizona University",
+      "corresponding": true
+    }
+  ],
+  "exercise_types": [
+    "simulation",
+    "game"
+  ],
+  "disciplines": [
+    "operations-management"
+  ],
+  "courses": [
+    "Operations Management",
+    "Lean Operations",
+    "Process Improvement"
+  ],
+  "topics": [
+    "lean",
+    "seven wastes",
+    "timwood",
+    "5s",
+    "pdca",
+    "kaizen",
+    "coaching kata",
+    "one-piece flow",
+    "standard work",
+    "bottleneck",
+    "visual workplace",
+    "kanban"
+  ],
+  "learning_objectives": [
+    "Identify which of the seven wastes (TIMWOOD) dominates from operational data",
+    "Apply the 5 S's as concrete counter-measures to five of those wastes",
+    "Explain cycle time, work-in-process and where a bottleneck actually is",
+    "Use standard work to reduce variation, not just the average",
+    "Design a visual workplace that prevents defects",
+    "Run a PDCA or kaizen improvement cycle and name each phase",
+    "Evaluate whether a lean intervention is worth its cost"
+  ],
+  "skills": [
+    "decision-making",
+    "critical-thinking",
+    "reflective-thinking",
+    "quantitative-reasoning"
+  ],
+  "levels": [
+    "undergraduate-introductory",
+    "undergraduate-advanced"
+  ],
+  "delivery_modes": [
+    "in-person",
+    "online-asynchronous",
+    "hybrid"
+  ],
+  "duration": {
+    "in_class_minutes": {
+      "min": 30,
+      "max": 45
+    },
+    "sessions": 1
+  },
+  "class_size": {
+    "min": 1,
+    "max": null
+  },
+  "group_size": {
+    "min": 1,
+    "max": 1
+  },
+  "technology": [
+    "student-devices",
+    "internet"
+  ],
+  "technology_notes": "A Streamlit web app hosted by the author; students open it in any current browser with no account. Instructors can vary parameters per class through the Juicetification Director (?cfg= or ?game= links); with no settings it runs on its defaults.",
+  "cost_to_students": "free",
+  "ai_involvement": {
+    "topic_is_ai": false,
+    "students_use_ai": "none",
+    "notes": "A rule-based simulation; no generative AI is involved."
+  },
+  "materials": [
+    {
+      "file": "instruction_sheet.pdf",
+      "title": "Student quick guide",
+      "role": "student-instructions",
+      "audience": "student-facing",
+      "notes": "One-page guide for students."
+    },
+    {
+      "url": "https://juicetification-lean.streamlit.app",
+      "title": "Simulation (live web app)",
+      "role": "simulation",
+      "audience": "student-facing",
+      "notes": "Hosted by the author on Streamlit Community Cloud."
+    },
+    {
+      "url": "https://github.com/chrisscherpereel-cyber/Juicetification-Lean-Rush-V2",
+      "title": "Source code and instructor documentation (GitHub)",
+      "role": "code-repository",
+      "audience": "instructor-only",
+      "notes": "README covers configuration, the Juicetification Director and self-hosting."
+    }
+  ],
+  "license": "absel-member-use",
+  "version": "2.0",
+  "assumptions": [
+    {
+      "field": "license",
+      "basis": "The code is MIT-licensed on GitHub; absel-member-use chosen for the SELAR listing to match the other seeded activity."
+    },
+    {
+      "field": "levels",
+      "basis": "Introductory lean content of a core operations course; the README doesn't name a level."
+    },
+    {
+      "field": "materials (live app)",
+      "basis": "Address taken from the Juicetification Director's catalog entry for app key lean, which this repo uses."
+    }
+  ],
+  "generated_with": "Claude Opus 5.5"
+}

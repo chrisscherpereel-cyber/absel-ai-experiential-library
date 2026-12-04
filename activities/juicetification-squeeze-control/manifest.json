@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0",
+  "title": "Juicetification: Squeeze Control",
+  "slug": "juicetification-squeeze-control",
+  "stage": "ready-to-use",
+  "summary": "Students become a quality engineer at Juicetification Inc., a juice bottler, in a hands-on statistical process control simulation. They collect a baseline from a stable bottling line, run a Deming funnel experiment that shows how tampering with a stable process widens its variation, then compute the centerlines and every control limit for X-bar, R and p charts themselves. In the final act they police a new franchise week after week, separating real out-of-control signals from ordinary noise while a plant P&L charges for false alarms and missed signals. Each student gets a different baseline, so answers can't be copied, and the results screen gives a score, detection rate and an LMS completion code.",
+  "authors": [
+    {
+      "name": "Christopher M. Scherpereel",
+      "affiliation": "Northern Arizona University",
+      "corresponding": true
+    }
+  ],
+  "exercise_types": [
+    "simulation",
+    "game"
+  ],
+  "disciplines": [
+    "operations-management",
+    "business-analytics"
+  ],
+  "courses": [
+    "Operations Management",
+    "Quality Management",
+    "Business Statistics"
+  ],
+  "topics": [
+    "statistical process control",
+    "control charts",
+    "x-bar chart",
+    "r chart",
+    "p chart",
+    "control limits",
+    "common cause variation",
+    "special cause variation",
+    "deming funnel",
+    "tampering",
+    "type i and type ii errors",
+    "quality"
+  ],
+  "learning_objectives": [
+    "Choose between variables (X-bar and R) and attributes (p) control charts",
+    "Calculate centerlines and upper and lower control limits from data using the standard constants A2, D3 and D4",
+    "Distinguish sample size (n) from the number of samples (k)",
+    "Distinguish common-cause from special-cause variation and explain why tampering with a stable process increases variation",
+    "Read control charts for points beyond limits, runs, trends and other signals",
+    "Weigh the costs of Type I errors (false alarms) and Type II errors (missed signals) and choose an out-of-control action plan"
+  ],
+  "skills": [
+    "quantitative-reasoning",
+    "data-literacy",
+    "decision-making",
+    "critical-thinking"
+  ],
+  "levels": [
+    "undergraduate-introductory",
+    "undergraduate-advanced"
+  ],
+  "delivery_modes": [
+    "in-person",
+    "online-asynchronous",
+    "hybrid"
+  ],
+  "duration": {
+    "in_class_minutes": {
+      "min": 60,
+      "max": 75
+    },
+    "sessions": 1
+  },
+  "class_size": {
+    "min": 1,
+    "max": null
+  },
+  "group_size": {
+    "min": 1,
+    "max": 1
+  },
+  "technology": [
+    "student-devices",
+    "internet"
+  ],
+  "technology_notes": "A Streamlit web app hosted by the author; students open it in any current browser with no account. Instructors can vary parameters per class through the Juicetification Director (?cfg= or ?game= links); with no settings it runs on its defaults.",
+  "cost_to_students": "free",
+  "ai_involvement": {
+    "topic_is_ai": false,
+    "students_use_ai": "none",
+    "notes": "A rule-based simulation; no generative AI is involved."
+  },
+  "materials": [
+    {
+      "file": "instructions.pdf",
+      "title": "Student quick-start",
+      "role": "student-instructions",
+      "audience": "student-facing",
+      "notes": "One-page guide for students."
+    },
+    {
+      "url": "https://juicetification-spc.streamlit.app",
+      "title": "Simulation (live web app)",
+      "role": "simulation",
+      "audience": "student-facing",
+      "notes": "Hosted by the author on Streamlit Community Cloud."
+    },
+    {
+      "url": "https://github.com/chrisscherpereel-cyber/Juicetification-Squeeze-Control-V2",
+      "title": "Source code and instructor documentation (GitHub)",
+      "role": "code-repository",
+      "audience": "instructor-only",
+      "notes": "README covers configuration, the Juicetification Director and self-hosting."
+    }
+  ],
+  "license": "absel-member-use",
+  "version": "2.0",
+  "assumptions": [
+    {
+      "field": "license",
+      "basis": "The code is MIT-licensed on GitHub; absel-member-use chosen for the SELAR listing to match the other seeded activity."
+    },
+    {
+      "field": "levels",
+      "basis": "Introductory SPC content of a core operations course; the README doesn't name a level."
+    },
+    {
+      "field": "duration.in_class_minutes",
+      "basis": "The quick-start says about 1 hour; a short debrief added."
+    },
+    {
+      "field": "materials (live app)",
+      "basis": "Address taken from the Juicetification Director's catalog entry for app key spc, which this repo uses."
+    }
+  ],
+  "generated_with": "Claude Opus 5.5"
+}

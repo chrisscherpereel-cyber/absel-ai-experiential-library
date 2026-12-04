@@ -10,7 +10,8 @@ the browser. The link carries a blueprint that:
 - creates the SELAR home page ([selar_home], set as the front page), the
   "What's in the SELAR?" page ([selar_browse]) and the "Submit an exercise" page
   ([absel_submit_exercise]);
-- publishes the sample activity from activities/negotiation-supplier;
+- publishes the seeded activities (SEEDED below): the sample negotiation and the
+  Juicetification operations simulations, whose live apps are linked from their manifests;
 - opens the home page, logged in as the Playground administrator.
 
 The repository is private, so Playground can't download the plugin from GitHub.
@@ -39,9 +40,11 @@ OUT = ROOT / "dist" / "playground.html"
 TEST_MEMBER = {"user_name": "testmember", "password": "absel-playground-test", "email": "testmember@example.com",
                "first_name": "Test", "last_name": "Member"}
 SUBMIT_SLUG = "submit-an-exercise"
-# A finished activity to fill the shelf: its simulation and manifest (the guide is Markdown, which isn't served).
-SAMPLE = ROOT / "activities" / "negotiation-supplier"
-SAMPLE_FILES = ("index.html", "manifest.json")
+# Activities that fill the shelf, in the order they're published. Their served files go in
+# with them (Markdown and _private files are left out, as on the real site).
+SEEDED = ("negotiation-supplier", "juicetification-squeeze-control", "juicetification-capacity-crush",
+          "juicetification-lean-rush", "juicetification-aggregate-anxiety", "juicetification-forecast-frenzy")
+ACTIVITIES = ROOT / "activities"
 
 
 def plugin_zip():
@@ -51,6 +54,19 @@ def plugin_zip():
         for path in sorted(PLUGIN.rglob("*")):
             if path.is_file():
                 z.write(path, "absel-ai-library/" + path.relative_to(PLUGIN).as_posix())
+    return buf.getvalue()
+
+
+def activities_zip():
+    """The seeded activity folders as a zip (<folder>/...), served files only."""
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        for name in SEEDED:
+            folder = ACTIVITIES / name
+            for path in sorted(folder.rglob("*")):
+                rel = path.relative_to(folder).as_posix()
+                if path.is_file() and path.suffix.lower() != ".md" and not any(p[0] in "._" for p in rel.split("/")):
+                    z.write(path, f"{name}/{rel}")
     return buf.getvalue()
 
 
@@ -143,10 +159,13 @@ update_option( 'show_on_front', 'page' );
 update_option( 'page_on_front', $home );
 update_option( 'absel_ail_browse_page', get_permalink( absel_pg_page( 'whats-in-the-selar', 'Browse the SELAR', '[selar_browse]' ) ) );
 
-// The sample activity, published as an editor would after accepting it.
-$dir = ABSEL_AIL_CONTENT_DIR . '/__SAMPLE__';
-$existing = get_posts( array( 'post_type' => 'absel_activity', 'post_status' => 'any', 'meta_key' => '_absel_ail_folder', 'meta_value' => '__SAMPLE__', 'fields' => 'ids' ) );
-if ( is_file( $dir . '/manifest.json' ) && ! $existing ) {
+// The seeded activities, published as an editor would after accepting them.
+foreach ( json_decode( '__SEEDED__', true ) as $folder ) {
+	$dir = ABSEL_AIL_CONTENT_DIR . '/' . $folder;
+	$existing = get_posts( array( 'post_type' => 'absel_activity', 'post_status' => 'any', 'meta_key' => '_absel_ail_folder', 'meta_value' => $folder, 'fields' => 'ids' ) );
+	if ( ! is_file( $dir . '/manifest.json' ) || $existing ) {
+		continue;
+	}
 	$json = (string) file_get_contents( $dir . '/manifest.json' );
 	$view = absel_ail_manifest_view( json_decode( $json ) );
 	$content = '<!-- wp:paragraph --><p>' . esc_html( $view->summary ) . '</p><!-- /wp:paragraph -->';
@@ -166,7 +185,7 @@ if ( is_file( $dir . '/manifest.json' ) && ! $existing ) {
 	) );
 	wp_set_object_terms( $id, array_map( 'absel_ail_label', $view->disciplines ), 'discipline' );
 	wp_set_object_terms( $id, array_map( 'absel_ail_label', $view->delivery_modes ), 'activity_format' );
-	update_post_meta( $id, '_absel_ail_folder', '__SAMPLE__' );
+	update_post_meta( $id, '_absel_ail_folder', $folder );
 	update_post_meta( $id, '_absel_ail_duration', absel_ail_range_text( $view->duration->in_class_minutes, 'minutes' ) );
 	update_post_meta( $id, '_absel_ail_group_size', $view->group_size ? absel_ail_range_text( $view->group_size, 'per team' ) : '' );
 	update_post_meta( $id, '_absel_ail_manifest', wp_slash( $json ) );
@@ -178,14 +197,10 @@ flush_rewrite_rules();
 
 def blueprint():
     setup = (SETUP_PHP.replace("__MEMBER__", json.dumps(TEST_MEMBER)).replace("__SLUG__", SUBMIT_SLUG)
-             .replace("__SAMPLE__", SAMPLE.name))
-    # The sample activity's files go where the plugin keeps activity folders.
-    sample_files = [{"step": "mkdir", "path": f"/wordpress/wp-content/absel-ai-library/{SAMPLE.name}"}] + [
-        {"step": "writeFile", "path": f"/wordpress/wp-content/absel-ai-library/{SAMPLE.name}/{name}",
-         "data": (SAMPLE / name).read_text(encoding="utf-8")}
-        for name in SAMPLE_FILES
-    ]
+             .replace("__SEEDED__", json.dumps(list(SEEDED))))
     zip_b64 = base64.b64encode(plugin_zip()).decode("ascii")
+    # The seeded activities' files go where the plugin keeps activity folders.
+    activities_b64 = base64.b64encode(activities_zip()).decode("ascii")
     return {
         "$schema": "https://playground.wordpress.net/blueprint-schema.json",
         "landingPage": "/",
@@ -202,7 +217,10 @@ def blueprint():
              "extractToPath": "/wordpress/wp-content/plugins"},
             {"step": "activatePlugin", "pluginName": "SELAR",
              "pluginPath": "absel-ai-library/absel-ai-library.php"},
-            *sample_files,
+            {"step": "runPHP", "code": "<?php file_put_contents( '/tmp/selar-activities.zip', base64_decode( '"
+             + activities_b64 + "' ) );"},
+            {"step": "unzip", "zipFile": {"resource": "vfs", "path": "/tmp/selar-activities.zip"},
+             "extractToPath": "/wordpress/wp-content/absel-ai-library"},
             {"step": "runPHP", "code": setup},
         ],
     }
@@ -225,7 +243,8 @@ code{{background:#f0f0f1;padding:1px 4px;border-radius:3px}}</style></head>
 <p>Plugin version {version}.</p>
 <p><a class="go" href="{link}" target="_blank" rel="noopener">Open the test site</a></p>
 <p>A temporary WordPress site starts in your browser (about a minute) with Simple Membership, this plugin,
-the SELAR home page, <em>What&rsquo;s in the SELAR?</em>, <em>Submit an exercise</em>, a sample activity and pretty permalinks.
+the SELAR home page, <em>What&rsquo;s in the SELAR?</em>, <em>Submit an exercise</em>, {len(SEEDED)} activities
+(the sample negotiation and the Juicetification operations simulations) and pretty permalinks.
 It opens on the SELAR home page, logged in as the administrator.
 Nothing is sent to absel.org, and the site disappears when you close or reload the tab.</p>
 <h2>Testing as a member</h2>

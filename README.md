@@ -5,6 +5,7 @@ Source for SELAR, ABSEL's members-only repository of simulations and experientia
 ```
 activities/              one folder per activity (see activities/_template/README.md)
   negotiation-supplier/  working example: negotiate with a rule-based supplier agent
+  juicetification-*/     five operations simulations (Streamlit apps hosted by the author, linked from their manifests)
 schema/                  indexing rules: exercise.schema.json + INDEXING-RULES.md
 author-kit/
   author-prompt.md       prompt authors run in their own AI assistant to draft a manifest
@@ -29,7 +30,7 @@ pip install jsonschema
 py tools/check_library.py
 ```
 
-Simulations are self-contained web pages that run in the browser. Nothing calls an outside AI service, so there's no API key, no usage cost and no student data leaving the page. The earlier version, with a live Claude-powered simulation, is kept under the git tag `ai-version-0.1.0`.
+Simulations are self-contained web pages that run in the browser, or apps the author hosts elsewhere (a manifest material with role `simulation` and a `url`), which the activity page launches by link. Nothing calls an outside AI service, so there's no API key, no usage cost and no student data leaving the page. The earlier version, with a live Claude-powered simulation, is kept under the git tag `ai-version-0.1.0`.
 
 ## What the plugin does
 
@@ -55,7 +56,7 @@ To try the plugin without touching absel.org, get the one-click test page, `play
 - **From the latest code:** on the **Actions** tab, choose **Build Playground link → Run workflow**. When the run finishes (about a minute), open it and download **playground.html** under *Artifacts*. Downloads are kept for 30 days.
 - **On your computer:** `py tools/build_playground.py` writes `dist/playground.html`.
 
-Open `playground.html` and click **Open the test site**. A temporary WordPress site starts in the browser (WordPress Playground) with Simple Membership, this plugin, a membership level, an active test member, the SELAR home page, *What's in the SELAR?*, the *Submit an exercise* page, the sample negotiation activity and pretty permalinks. It opens on the SELAR home page, logged in as the administrator (`admin` / `password`). The test member's login is in `TEST_MEMBER` at the top of `tools/build_playground.py`, and `dist/playground.html` shows it with the steps for testing as a member. These accounts exist only inside Playground.
+Open `playground.html` and click **Open the test site**. A temporary WordPress site starts in the browser (WordPress Playground) with Simple Membership, this plugin, a membership level, an active test member, the SELAR home page, *What's in the SELAR?*, the *Submit an exercise* page, pretty permalinks and six published activities: the sample negotiation and the five Juicetification operations simulations by Christopher M. Scherpereel (Squeeze Control, Capacity Crush, The Lean Rush, Aggregate Anxiety and Forecast Frenzy). The seeded activities are listed in `SEEDED` in `tools/build_playground.py`. It opens on the SELAR home page, logged in as the administrator (`admin` / `password`). The test member's login is in `TEST_MEMBER` at the top of `tools/build_playground.py`, and `dist/playground.html` shows it with the steps for testing as a member. These accounts exist only inside Playground.
 
 The plugin is carried inside the link, because Playground can't download from this private repository. The part of a link after `#` isn't sent to any server. Keep the page private: anyone who has it has a copy of the plugin's code. The site is thrown away when the tab is closed or reloaded, and Playground doesn't send emails.
 
