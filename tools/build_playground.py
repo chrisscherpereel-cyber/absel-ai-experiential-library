@@ -40,11 +40,14 @@ OUT = ROOT / "dist" / "playground.html"
 TEST_MEMBER = {"user_name": "testmember", "password": "absel-playground-test", "email": "testmember@example.com",
                "first_name": "Test", "last_name": "Member"}
 SUBMIT_SLUG = "submit-an-exercise"
-# Activities that fill the shelf, in the order they're published. Their served files go in
-# with them (Markdown and _private files are left out, as on the real site).
+# Activities that fill the shelf, in the order they're published. Only their web files go in
+# with them (index.html, manifest.json, images...): documents such as PDFs are left out to keep
+# the link small, because Playground stalls on very long links. Markdown and _private files are
+# never served anyway.
 SEEDED = ("negotiation-supplier", "juicetification-squeeze-control", "juicetification-capacity-crush",
           "juicetification-lean-rush", "juicetification-aggregate-anxiety", "juicetification-forecast-frenzy")
 ACTIVITIES = ROOT / "activities"
+PLAYGROUND_SKIP = {".md", ".pdf", ".docx", ".pptx", ".xlsx", ".csv", ".zip", ".mp4"}
 
 
 def plugin_zip():
@@ -65,7 +68,8 @@ def activities_zip():
             folder = ACTIVITIES / name
             for path in sorted(folder.rglob("*")):
                 rel = path.relative_to(folder).as_posix()
-                if path.is_file() and path.suffix.lower() != ".md" and not any(p[0] in "._" for p in rel.split("/")):
+                if (path.is_file() and path.suffix.lower() not in PLAYGROUND_SKIP
+                        and not any(p[0] in "._" for p in rel.split("/"))):
                     z.write(path, f"{name}/{rel}")
     return buf.getvalue()
 
@@ -217,7 +221,7 @@ def blueprint():
              "extractToPath": "/wordpress/wp-content/plugins"},
             {"step": "activatePlugin", "pluginName": "SELAR",
              "pluginPath": "absel-ai-library/absel-ai-library.php"},
-            {"step": "runPHP", "code": "<?php file_put_contents( '/tmp/selar-activities.zip', base64_decode( '"
+            {"step": "runPHP", "code": "<?php if ( ! is_dir( '/wordpress/wp-content/absel-ai-library' ) ) { mkdir( '/wordpress/wp-content/absel-ai-library', 0777, true ); } file_put_contents( '/tmp/selar-activities.zip', base64_decode( '"
              + activities_b64 + "' ) );"},
             {"step": "unzip", "zipFile": {"resource": "vfs", "path": "/tmp/selar-activities.zip"},
              "extractToPath": "/wordpress/wp-content/absel-ai-library"},
